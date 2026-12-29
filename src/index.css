@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@keyframes mechanical-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes mechanical-spin-reverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes subtle-pulse-aura {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #070B14;
+  color: #F1F5F9;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid background (static, zero repaint overhead) */
+.bg-orbital-grid {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 16%, rgba(99, 102, 241, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.07), transparent 44%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Compositor-only mechanical light-wave border (rotates via GPU transform, zero gradient repaints!) */
+.wave-outline {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  padding: 1.5px;
+  isolation: isolate;
+  background-color: rgba(56, 189, 248, 0.22);
+}
+
+.wave-outline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.95) 45deg,
+    rgba(129, 140, 248, 0.95) 105deg,
+    rgba(52, 211, 153, 0.85) 150deg,
+    transparent 200deg,
+    rgba(251, 191, 36, 0.72) 265deg,
+    transparent 315deg
+  );
+  will-change: transform;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: mechanical-spin 11s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wave-outline-question {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+
+.wave-outline-question::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(129, 140, 248, 0.85) 50deg,
+    rgba(56, 189, 248, 0.9) 100deg,
+    transparent 155deg,
+    rgba(52, 211, 153, 0.72) 225deg,
+    rgba(244, 114, 182, 0.6) 280deg,
+    transparent 325deg
+  );
+  animation: mechanical-spin-reverse 15s linear infinite;
+}
+
+.wave-outline-cta {
+  border-radius: 1rem;
+  padding: 2px;
+  background-color: rgba(56, 189, 248, 0.35);
+}
+
+.wave-outline-cta::before {
+  width: 300%;
+  background: conic-gradient(
+    from 0deg,
+    #38BDF8 0deg,
+    #818CF8 90deg,
+    #34D399 180deg,
+    #FBBF24 270deg,
+    #38BDF8 360deg
+  );
+  animation: mechanical-spin 5.5s linear infinite;
+}
+
+.wave-outline-glow {
+  box-shadow: 0 0 22px -12px rgba(56, 189, 248, 0.35);
+}
+
+.wave-outline-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.125rem - 1.5px);
+  background: linear-gradient(165deg, rgba(15, 23, 42, 0.97) 0%, rgba(10, 16, 30, 0.99) 100%);
+  height: 100%;
+}
+
+.cover-aura {
+  animation: subtle-pulse-aura 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-outline::before,
+  .wave-outline-question::before,
+  .wave-outline-cta::before,
+  .cover-aura {
+    animation: none;
+  }
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070B14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PEMAHAMAN BACAAN DAN MENULIS GACOR MISTER JONAS 3",
+  "description": "Platform latihan soal dan simulasi Try Out SNBT 2027 Pemahaman Bacaan dan Menulis berbasis HOTS dengan narator suara otomatis, pembahasan formal & cara cepat GACOR, serta estimasi skor IRT 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
